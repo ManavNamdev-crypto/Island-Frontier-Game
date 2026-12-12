@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d14"><meta name="description" content="iMeasure — camera-based manual and AR measuring tool">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>iMeasure — Professional AR</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">i<span>M</span></div><div><b>iMeasure</b><small>PROFESSIONAL AR</small></div></div>
+    <button class="iconbtn" id="historyBtn" aria-label="Measurement history">◷</button>
+  </header>
+  <main>
+    <section class="stage" id="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="camera-placeholder" id="placeholder"><div class="target">⌖</div><b>CAMERA READY</b><span>Start camera to begin measuring</span></div>
+      <div class="scanline"></div>
+      <div class="hud-top"><span class="live-dot"></span><span id="cameraStatus">CAMERA OFF</span><span class="hud-spacer"></span><span id="modeLabel">MANUAL MODE</span></div>
+      <div class="center-reticle">+</div>
+      <div class="readout" id="readout"><small>MEASURED DISTANCE</small><strong>— —</strong><em>Set a scale to calibrate</em></div>
+      <div class="stage-bottom"><span>● <span id="tracking">NO TRACKING</span></span><span id="resolution">CAMERA VIEW</span></div>
+    </section>
+    <section class="control-panel">
+      <div class="mode-switch">
+        <button class="mode active" data-mode="manual">MANUAL <small>2D + SCALE</small></button>
+        <button class="mode" data-mode="ar">ADVANCED AR <small>WEBXR</small></button>
+      </div>
+      <div class="toolbar">
+        <button class="tool" id="startCamera"><span>▣</span><b>Camera</b></button>
+        <button class="tool" id="calibrateBtn"><span>⌁</span><b>Calibrate</b></button>
+        <button class="tool" id="clearBtn"><span>↺</span><b>Reset</b></button>
+        <button class="tool" id="captureBtn"><span>▧</span><b>Capture</b></button>
+      </div>
+      <div class="measure-card">
+        <div class="card-head"><div><small>ACTIVE MEASUREMENT</small><h2 id="measurementValue">0.00 <span>cm</span></h2></div><div class="precision"><span class="live-dot"></span> MANUAL</div></div>
+        <div class="unit-row"><label for="unit">UNIT</label><select id="unit"><option value="cm">Centimeters (cm)</option><option value="mm">Millimeters (mm)</option><option value="m">Meters (m)</option><option value="in">Inches (in)</option><option value="ft">Feet (ft)</option></select></div>
+        <div class="instructions" id="instructions">Tap <b>Calibrate</b>, enter a known length, then tap two points on the camera view.</div>
+        <div class="action-row"><button class="primary" id="pointBtn">SET POINTS</button><button class="secondary" id="saveBtn">SAVE</button></div>
+      </div>
+      <div class="disclaimer">MEASUREMENT NOTE · Manual mode needs a known-size reference for scale. AR mode requires a compatible browser/device with WebXR hit-test support. Camera-only pixels are not real-world units.</div>
+    </section>
+  </main>
+  <nav class="bottom-nav"><button class="navactive">⌖ <span>Measure</span></button><button id="navHistory">◷ <span>History</span></button><button id="helpBtn">ⓘ <span>Guide</span></button></nav>
+</div>
+<div class="modal hidden" id="calModal"><div class="sheet"><button class="close" data-close="calModal">×</button><small>MANUAL SCALE SETUP</small><h2>Calibrate reference</h2><p>Place a known-size object in the camera view. Tap its two ends, then enter its actual length.</p><label>Known length</label><div class="inputline"><input id="knownLength" type="number" min="0.01" step="any" placeholder="e.g. 10"><select id="knownUnit"><option value="cm">cm</option><option value="mm">mm</option><option value="in">in</option></select></div><button class="primary full" id="beginCal">PICK REFERENCE POINTS</button></div></div>
+<div class="modal hidden" id="historyModal"><div class="sheet"><button class="close" data-close="historyModal">×</button><small>LOCAL DEVICE STORAGE</small><h2>Measurement history</h2><div id="historyList" class="history-list">No saved measurements yet.</div><button class="secondary full" id="clearHistory">CLEAR HISTORY</button></div></div>
+<div class="modal hidden" id="helpModal"><div class="sheet"><button class="close" data-close="helpModal">×</button><small>QUICK GUIDE</small><h2>How to measure</h2><ol><li>Allow camera access.</li><li>Choose Manual or Advanced AR.</li><li>In Manual mode, calibrate against an object of known length.</li><li>Tap two points on the camera preview to measure.</li><li>Save or capture your result.</li></ol><p>For accurate AR, use a supported Android device/browser and serve this app over HTTPS. If WebXR is unavailable, manual mode remains available.</p></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
