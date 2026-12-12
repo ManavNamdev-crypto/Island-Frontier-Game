@@ -1,0 +1,9 @@
+{
+  "name": "Island Frontier Wild Depths",
+  "short_name": "Island Frontier",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#102536",
+  "theme_color": "#102536"
+}
